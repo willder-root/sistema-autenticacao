@@ -17,6 +17,14 @@
 			"artifacts": {},
 			"failed": false,
 			"changed": false
+		},
+		"https://github.com/willder-root/gbswagger": {
+			"name": "gbswagger",
+			"version": "1.0.1",
+			"hash": "abba27feb7f79eb6b9d1d95c02ebdcc0",
+			"artifacts": {},
+			"failed": false,
+			"changed": false
 		}
 	}
 }

@@ -5,11 +5,14 @@ interface
 uses
   System.SysUtils,
   Horse,
-  Horse.CORS;
+  Horse.CORS,
+  Horse.GBSwagger,
+  GBSwagger.Model.Config;
 
 type
   TServer = class
   private
+    procedure InitialeSwagger;
     procedure StartConfig;
   public
     procedure startConsole;
@@ -19,6 +22,26 @@ implementation
 
 { TServer }
 
+procedure TServer.InitialeSwagger;
+begin
+  Swagger.Config.CaseDefinition(TCaseDefinition.cdUpper);
+  Swagger
+    .Info
+      .Title('Sistema Autenticação')
+      .Description('API para Gerenciar a autenticação e permissão de usuarios')
+      .TermsOfService('')
+      .License
+        .Name(' ')
+        .URL(' ')
+      .&End
+    .&End
+      .AddProtocol(TGBSwaggerProtocol.gbHttp)
+      .AddProtocol(TGBSwaggerProtocol.gbHttps)
+    .&End;
+
+end;
+
+
 class function TServer.New: TServer;
 begin
   Result := Self.Create;
@@ -26,11 +49,15 @@ end;
 
 procedure TServer.StartConfig;
 begin
-  THorse.Use(CORS);
+  THorse
+    .Use(CORS)
+    .Use(HorseSwagger);
 end;
 
 procedure TServer.startConsole;
 begin
+  self.StartConfig;
+  self.InitialeSwagger;
   THorse.Port := 9025;
   THorse.Listen(THorse.Port,
       procedure
