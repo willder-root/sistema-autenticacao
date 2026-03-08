@@ -7,7 +7,8 @@ uses
   Horse,
   Horse.CORS,
   Horse.GBSwagger,
-  GBSwagger.Model.Config;
+  GBSwagger.Model.Config,
+  serverConfig;
 
 type
   TServer = class
@@ -56,9 +57,10 @@ end;
 
 procedure TServer.startConsole;
 begin
+  TServerConfig.Instance.LoadConfiguration;
   self.StartConfig;
   self.InitialeSwagger;
-  THorse.Port := 9025;
+  THorse.Port := TServerConfig.Instance.Porta;
   THorse.Listen(THorse.Port,
       procedure
       begin
