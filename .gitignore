@@ -1,0 +1,46 @@
+﻿# Delphi / RAD Studio
+*.dcu
+*.ddp
+*.dsk
+*.dsm
+*.identcache
+*.local
+*.cfg
+*.dof
+*.stat
+*.tvsconfig
+
+# Delphi compiled outputs
+*.exe
+*.dll
+*.bpl
+*.dcp
+*.apk
+*.so
+*.a
+*.o
+*.obj
+
+# Delphi temporary / backup files
+*.~*
+*.bak
+*.tmp
+*.log
+*.rsm
+*.drc
+*.map
+
+# Delphi project generated folders
+__history/
+__recovery/
+
+# Build folders
+Win32/
+Win64/
+Android/
+iOSDevice64/
+iOSSimulator/
+Linux64/
+
+# Package manager dependencies (do not version)
+modules/
