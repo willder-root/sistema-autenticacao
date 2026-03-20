@@ -149,14 +149,20 @@
             <MainSource>MainSource</MainSource>
         </DelphiCompile>
         <DCCReference Include="src\server.pas"/>
-        <DCCReference Include="src\database\Connection.pas"/>
-        <DCCReference Include="src\database\Database.pas"/>
         <DCCReference Include="src\database\Query.pas"/>
         <DCCReference Include="src\database\QueryInterface.pas"/>
         <DCCReference Include="src\util\AcessoIni.pas"/>
         <DCCReference Include="src\util\ServerConfig.pas"/>
         <DCCReference Include="src\types\database.types.pas"/>
         <DCCReference Include="src\util\responseError.pas"/>
+        <DCCReference Include="src\types\user.types.pas"/>
+        <DCCReference Include="src\repository\user.repository.pas"/>
+        <DCCReference Include="src\sql\user.sql.pas"/>
+        <DCCReference Include="src\repository\user.repository.interfaces.pas"/>
+        <DCCReference Include="src\database\query.factory.pas"/>
+        <DCCReference Include="src\database\query.factory.interfaces.pas"/>
+        <DCCReference Include="src\database\connection.factory.interfaces.pas"/>
+        <DCCReference Include="src\database\connection.factory.pas"/>
         <BuildConfiguration Include="Release">
             <Key>Cfg_2</Key>
             <CfgParent>Base</CfgParent>

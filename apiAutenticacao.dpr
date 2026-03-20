@@ -7,14 +7,20 @@
 uses
   System.SysUtils,
   server in 'src\server.pas',
-  Connection in 'src\database\Connection.pas',
-  Database in 'src\database\Database.pas',
   Query in 'src\database\Query.pas',
   QueryInterface in 'src\database\QueryInterface.pas',
   AcessoIni in 'src\util\AcessoIni.pas',
   ServerConfig in 'src\util\ServerConfig.pas',
   database.types in 'src\types\database.types.pas',
-  responseError in 'src\util\responseError.pas';
+  responseError in 'src\util\responseError.pas',
+  user.types in 'src\types\user.types.pas',
+  user.repository in 'src\repository\user.repository.pas',
+  user.sql in 'src\sql\user.sql.pas',
+  user.repository.interfaces in 'src\repository\user.repository.interfaces.pas',
+  query.factory in 'src\database\query.factory.pas',
+  query.factory.interfaces in 'src\database\query.factory.interfaces.pas',
+  connection.factory.interfaces in 'src\database\connection.factory.interfaces.pas',
+  connection.factory in 'src\database\connection.factory.pas';
 
 begin
   try
