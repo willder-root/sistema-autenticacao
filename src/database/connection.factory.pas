@@ -1,32 +1,23 @@
-unit Connection;
+unit connection.factory;
 
 interface
 
 uses
-  FireDAC.Stan.Intf,
-  FireDAC.Stan.Option,
-  FireDAC.Stan.Error,
-  FireDAC.UI.Intf,
-  FireDAC.Phys.Intf,
-  FireDAC.Stan.Def,
-  FireDAC.Stan.Pool,
-  FireDAC.Stan.Async,
-  FireDAC.Phys,
-  Data.DB,
   FireDAC.Comp.Client,
-  Firedac.DApt,
-  FireDAC.Phys.FB,
-  FireDAC.Phys.FBDef,
+  connection.factory.interfaces,
   serverConfig;
 
 type
-  TConnectionDatabase = class
-    class function Connect : TFDConnection;
+  TConnectionFactory = class(TInterfacedObject, IConnectionFactory)
+  public
+    function CreateConnection: TFDConnection;
+    class function New: IConnectionFactory;
   end;
-
 implementation
 
-class function TConnectionDatabase.Connect: TFDConnection;
+{ TConnectionFactory }
+
+function TConnectionFactory.CreateConnection: TFDConnection;
 var
   caminhoBanco: string;
 begin
@@ -34,11 +25,17 @@ begin
                   TServerConfig.Instance.DatabaseConfig.CaminhoBanco;
 
   Result := TFDConnection.Create(nil);
+  Result.ResourceOptions.SilentMode := true;
   Result.Params.DriverID := 'FB';
   Result.Params.Database := caminhoBanco;
   Result.Params.UserName := TServerConfig.Instance.DatabaseConfig.Usuario;
   Result.Params.Password := TServerConfig.Instance.DatabaseConfig.Senha;
   Result.Params.Add('CharacterSet=utf8');
+end;
+
+class function TConnectionFactory.New: IConnectionFactory;
+begin
+  result := self.Create;
 end;
 
 end.
