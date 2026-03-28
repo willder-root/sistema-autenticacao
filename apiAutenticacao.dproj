@@ -163,6 +163,10 @@
         <DCCReference Include="src\database\query.factory.interfaces.pas"/>
         <DCCReference Include="src\database\connection.factory.interfaces.pas"/>
         <DCCReference Include="src\database\connection.factory.pas"/>
+        <DCCReference Include="src\repository\client.repository.interfaces.pas"/>
+        <DCCReference Include="src\types\client.types.pas"/>
+        <DCCReference Include="src\repository\client.repository.pas"/>
+        <DCCReference Include="src\repository\repository.base.pas"/>
         <BuildConfiguration Include="Release">
             <Key>Cfg_2</Key>
             <CfgParent>Base</CfgParent>

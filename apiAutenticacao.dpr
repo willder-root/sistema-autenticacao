@@ -20,7 +20,11 @@ uses
   query.factory in 'src\database\query.factory.pas',
   query.factory.interfaces in 'src\database\query.factory.interfaces.pas',
   connection.factory.interfaces in 'src\database\connection.factory.interfaces.pas',
-  connection.factory in 'src\database\connection.factory.pas';
+  connection.factory in 'src\database\connection.factory.pas',
+  client.repository.interfaces in 'src\repository\client.repository.interfaces.pas',
+  client.types in 'src\types\client.types.pas',
+  client.repository in 'src\repository\client.repository.pas',
+  repository.base in 'src\repository\repository.base.pas';
 
 begin
   try
