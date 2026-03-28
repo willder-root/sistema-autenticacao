@@ -9,28 +9,21 @@ uses
   user.sql,
   System.Generics.Collections,
   system.sysutils,
-  user.repository.interfaces;
+  user.repository.interfaces,
+  repository.base;
 
 type
-  TUserRepository = class(TInterfacedObject,IUserRepositroy)
+  TUserRepository = class(TRepositoryBase,IUserRepositroy)
   private
-    FQueryFactory: IQueryFactory;
     function MapUser(Query: IQuery):TUser;
   public
-    constructor create(queryFactory: IQueryFactory);
     function FindByUserId(Id: integer): TUser;
     function List(Filter: RUSerFilter): TObjectList<TUser>;
-    class function New(queryFactory: IQueryFactory): IUserRepositroy;
   end;
 
 implementation
 
 { TUserRepository }
-
-constructor TUserRepository.create(queryFactory: IQueryFactory);
-begin
-  FQueryFactory := queryFactory;
-end;
 
 function TUserRepository.FindByUserId(Id: integer): TUser;
 var
@@ -137,11 +130,6 @@ begin
   finally
     tempUser.Free;
   end;
-end;
-
-class function TUserRepository.New(queryFactory: IQueryFactory): IUserRepositroy;
-begin
-   Result := self.create(queryFactory);
 end;
 
 end.
